@@ -98,6 +98,8 @@ def build_papers(source, output):
     records = []
     if folder.exists():
         for path in sorted(folder.glob("*.md")):
+            if path.name.lower() == "readme.md":
+                continue
             raw = path.read_text(encoding="utf-8-sig")
             if not raw.startswith("---\n"):
                 raise ValueError(f"{path}: paper files must start with YAML front matter")

@@ -1,0 +1,27 @@
+name: Validate bilingual photonics article
+on:
+  push:
+    branches: [feature/bilingual-photonics-article]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/build.py --output /tmp/rdtech-site
+      - name: Check generated bilingual article and figures
+        run: |
+          test -f /tmp/rdtech-site/posts/photonics/photonic-crystals-part-1.html
+          grep -q 'data-language-toggle' /tmp/rdtech-site/posts/photonics/photonic-crystals-part-1.html
+          grep -q 'data-language-panel="fa"' /tmp/rdtech-site/posts/photonics/photonic-crystals-part-1.html
+          grep -q 'data-language-panel="en"' /tmp/rdtech-site/posts/photonics/photonic-crystals-part-1.html
+          test -f /tmp/rdtech-site/posts/photonics/photonic-crystals-1/potential.svg
+          test -f /tmp/rdtech-site/posts/photonics/photonic-crystals-1/dielectric.svg
+          test -f /tmp/rdtech-site/posts/photonics/photonic-crystals-1/layers.svg
+          test -f /tmp/rdtech-site/posts/photonics/photonic-crystals-1/gap.svg

@@ -88,7 +88,59 @@ def build(source, output):
                     dest = output / "posts" / category / asset.relative_to(folder)
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(asset, dest)
-    print(f"Built {total} articles in {output}")
+    build_papers(source, output)
+    print(f"Built {total} articles and the paper archive in {output}")
+
+
+def build_papers(source, output):
+    """Render the published-paper archive from one Markdown file per paper."""
+    folder = source / "papers"
+    records = []
+    if folder.exists():
+        for path in sorted(folder.glob("*.md")):
+            raw = path.read_text(encoding="utf-8-sig")
+            if not raw.startswith("---\\n"):
+                raise ValueError(f"{path}: paper files must start with YAML front matter")
+            parts = raw.split("---\\n", 2)
+            if len(parts) != 3:
+                raise ValueError(f"{path}: unclosed YAML front matter")
+            meta = yaml.safe_load(parts[1]) or {}
+            if not isinstance(meta, dict):
+                raise ValueError(f"{path}: front matter must be a mapping")
+            if meta.get("draft", False):
+                continue
+            title = str(meta.get("title") or path.stem.replace("-", " "))
+            year = str(meta.get("year") or "")
+            if year and not re.fullmatch(r"\\d{4}", year):
+                raise ValueError(f"{path}: year must be a four-digit year")
+            authors = str(meta.get("authors") or "Reza Dayhool")
+            journal = str(meta.get("journal") or "")
+            volume = str(meta.get("volume") or "")
+            pages = str(meta.get("pages") or "")
+            doi = str(meta.get("doi") or "")
+            url = str(meta.get("url") or (f"https://doi.org/{doi}" if doi else ""))
+            summary = str(meta.get("summary") or "")
+            records.append((year, title, authors, journal, volume, pages, doi, url, summary))
+    records.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    cards = []
+    for year, title, authors, journal, volume, pages, doi, url, summary in records:
+        publication = ", ".join(part for part in [journal, f"vol. {volume}" if volume else "", f"pp. {pages}" if pages else "", year] if part)
+        title_html = escape(title)
+        if url:
+            title_html = f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{title_html} ↗</a>'
+        doi_link = f'<p class="meta"><a href="https://doi.org/{escape(doi, quote=True)}" target="_blank" rel="noopener noreferrer">DOI: {escape(doi)} ↗</a></p>' if doi else ""
+        cards.append(
+            f'<article class="paper"><div class="eyebrow">Published research / {escape(year)}</div>'
+            f'<h2>{title_html}</h2><p class="muted">{escape(authors)}'
+            f'{("<br><em>" + escape(publication) + "</em>") if publication else ""}</p>'
+            f'{("<p>" + escape(summary) + "</p>") if summary else ""}{doi_link}</article>'
+        )
+    listing = "\\n".join(cards) if cards else '<p class="note">No papers added yet. Add a Markdown file to the papers/ folder.</p>'
+    template = source / "blog.html"
+    if template.exists():
+        page = template.read_text(encoding="utf-8")
+        page = page.replace("<!-- PAPERS -->", listing)
+        (output / "blog.html").write_text(page, encoding="utf-8")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

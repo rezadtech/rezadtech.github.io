@@ -55,7 +55,7 @@ def build(source, output):
         header = re.search(r"<header>.*?</header>", page, re.S).group()
         footer = re.search(r"<footer>.*?</footer>", page, re.S).group()
         # Article pages live two levels below the homepage.
-        header = header.replace('href="index.html"', 'href="../../index.html"').replace('href="cybersecurity.html"', 'href="../../cybersecurity.html"').replace('href="photonics.html"', 'href="../../photonics.html"')
+        header = header.replace('href="index.html"', 'href="../../index.html"').replace('href="cybersecurity.html"', 'href="../../cybersecurity.html"').replace('href="photonics.html"', 'href="../../photonics.html"').replace('href="blog.html"', 'href="../../blog.html"')
         records = []
         folder = source / "posts" / category
         for path in sorted(folder.glob("*.md")):

@@ -106,7 +106,7 @@ def build(source, output):
     sitemap_entries = "".join(f"<url><loc>{escape(url)}</loc></url>" for url in sitemap_urls)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemap_entries + '</urlset>'
     (output / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (output / "robots.txt").write_text("User-agent: *\\nAllow: /\\nSitemap: https://dayhooltech.ir/sitemap.xml\\n", encoding="utf-8")
+    (output / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://dayhooltech.ir/sitemap.xml\n", encoding="utf-8")
     print(f"Built {total} articles in {output}")
 
 if __name__ == "__main__":

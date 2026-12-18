@@ -34,7 +34,17 @@ def parse_post(path):
     draft = meta.get("draft", False)
     if not isinstance(draft, bool):
         raise ValueError(f"{path}: draft must be true or false")
-    return {"title": title, "date": published, "summary": summary, "draft": draft, "body": text}
+    keywords = meta.get("keywords", [])
+    if isinstance(keywords, str):
+        keywords = [item.strip() for item in keywords.split(",") if item.strip()]
+    return {
+        "title": title, "date": published, "summary": summary, "draft": draft, "body": text,
+        "title_en": str(meta.get("title_en") or title),
+        "summary_en": str(meta.get("summary_en") or summary),
+        "keywords": keywords,
+        "paper_doi": str(meta.get("paper_doi") or ""),
+        "paper_url": str(meta.get("paper_url") or ""),
+    }
 
 def build(source, output):
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -65,12 +75,12 @@ def build(source, output):
             relative = Path("posts") / category / (path.stem + ".html")
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            body = markdown.markdown(post["body"], extensions=["fenced_code", "tables", "footnotes", "attr_list", "toc"])
+            body = markdown.markdown(post["body"], extensions=["fenced_code", "tables", "footnotes", "attr_list", "toc", "md_in_html"])
             # Link sibling Markdown posts without asking the author to use HTML paths.
             body = re.sub(r'href="([^"?#]+)\.md([#?][^"]*)?"', lambda m: 'href="' + m[1] + '.html' + (m[2] or '') + '"', body)
             theme = "photonics" if category == "photonics" else ""
             timestamp = f'<time datetime="{escape(post["date"])}">{escape(post["date"])}</time>' if post["date"] else ""
-            article = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(post["title"])} | RDTECH</title><meta name="description" content="{escape(post["summary"], quote=True)}"><meta name="color-scheme" content="{'light' if theme else 'dark'}"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body class="{theme} article-page"><a class="skip" href="#main">Skip to content</a>{header}<main id="main"><article><section class="intro"><a class="eyebrow" href="../../{category}.html#journal">← {label} journal</a><h1>{escape(post["title"])}</h1><p class="meta">Reza Dayhool {timestamp}</p><p class="lead">{escape(post["summary"])}</p></section><div class="prose">{body}</div></article></main>{footer}</body></html>'''
+            article = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(post["title"])} | RDTECH</title><meta name="description" content="{escape(post["summary"], quote=True)}"><meta name="author" content="Reza Dayhool"><link rel="canonical" href="https://dayhooltech.ir/posts/{category}/{path.stem}.html"><meta property="og:type" content="article"><meta property="og:title" content="{escape(post["title"], quote=True)}"><meta property="og:description" content="{escape(post["summary"], quote=True)}"><meta name="color-scheme" content="{'light' if theme else 'dark'}"><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/style.css"></head><body class="{theme} article-page"><a class="skip" href="#main">Skip to content</a>{header}<main id="main"><article><section class="intro"><a class="eyebrow" href="../../{category}.html#journal">← {label} journal</a><h1 data-title-fa="{escape(post["title"], quote=True)}" data-title-en="{escape(post["title_en"], quote=True)}">{escape(post["title"])}</h1><p class="meta">Reza Dayhool {timestamp}</p><p class="lead" data-summary-fa="{escape(post["summary"], quote=True)}" data-summary-en="{escape(post["summary_en"], quote=True)}">{escape(post["summary"])}</p><button class="button secondary language-switch" type="button" data-language-toggle aria-label="Switch article language">English</button></section><div class="prose">{body}</div></article></main>{footer}</body></html>'''
             target.write_text(article)
             records.append((post, quote(relative.as_posix())))
             total += 1

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">Periodic potential in a one-dimensional crystal</title><desc id="d">A repeating potential-energy curve with five minima located near equally spaced atoms.</desc>
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#579bff"/><stop offset="1" stop-color="#54d9e8"/></linearGradient></defs>
+<rect width="1200" height="520" rx="22" fill="#0d1722"/>
+<g stroke="#8296aa" stroke-width="2" opacity=".8"><path d="M100 420H1110M100 420V65"/></g>
+<g fill="#9aabbd" font-family="Arial,sans-serif" font-size="24"><text x="105" y="52">Potential energy</text><text x="1035" y="465">Position</text></g>
+<path d="M100 165 C145 165 150 365 200 365 S255 165 300 165 S355 365 400 365 S455 165 500 165 S555 365 600 365 S655 165 700 165 S755 365 800 365 S855 165 900 165 S955 365 1000 365 S1055 165 1100 165" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+<g fill="#54d9e8" stroke="#0d1722" stroke-width="6"><circle cx="200" cy="365" r="13"/><circle cx="400" cy="365" r="13"/><circle cx="600" cy="365" r="13"/><circle cx="800" cy="365" r="13"/><circle cx="1000" cy="365" r="13"/></g>
+<g stroke="#a99cff" stroke-width="3" stroke-dasharray="8 8" opacity=".8"><path d="M200 390V420M400 390V420M600 390V420M800 390V420M1000 390V420"/></g>
+<g fill="#d9e5f0" font-family="Arial,sans-serif" font-size="21" text-anchor="middle"><text x="200" y="470">Atom 1</text><text x="400" y="470">Atom 2</text><text x="600" y="470">Atom 3</text><text x="800" y="470">Atom 4</text><text x="1000" y="470">Atom 5</text></g>
+<path d="M200 115H400M200 105V125M400 105V125" stroke="#a99cff" stroke-width="3"/><text x="300" y="96" fill="#c6bdff" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">One period</text>
+</svg>

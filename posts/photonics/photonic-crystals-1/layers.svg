@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">One-dimensional photonic crystal made of alternating layers</title><desc id="d">Alternating layers of two transparent dielectric materials with different refractive indices, repeated periodically.</desc>
+<rect width="1200" height="520" rx="22" fill="#0d1722"/>
+<g transform="translate(95 145)">
+<g stroke="#c8d7e6" stroke-opacity=".35" stroke-width="2">
+<rect x="0" y="0" width="125" height="210" rx="5" fill="#173c65"/><rect x="125" y="0" width="125" height="210" rx="5" fill="#38b8c8"/>
+<rect x="250" y="0" width="125" height="210" rx="5" fill="#173c65"/><rect x="375" y="0" width="125" height="210" rx="5" fill="#38b8c8"/>
+<rect x="500" y="0" width="125" height="210" rx="5" fill="#173c65"/><rect x="625" y="0" width="125" height="210" rx="5" fill="#38b8c8"/>
+<rect x="750" y="0" width="125" height="210" rx="5" fill="#173c65"/><rect x="875" y="0" width="125" height="210" rx="5" fill="#38b8c8"/>
+</g>
+<g fill="#f1f7fc" font-family="Arial,sans-serif" font-size="30" text-anchor="middle"><text x="62" y="115">A</text><text x="187" y="115">B</text><text x="312" y="115">A</text><text x="437" y="115">B</text><text x="562" y="115">A</text><text x="687" y="115">B</text><text x="812" y="115">A</text><text x="937" y="115">B</text></g>
+<path d="M0 260H250M0 248V272M250 248V272" stroke="#a99cff" stroke-width="4"/><text x="125" y="305" fill="#c6bdff" font-family="Arial,sans-serif" font-size="24" text-anchor="middle">One period</text>
+</g>
+<g fill="#d9e5f0" font-family="Arial,sans-serif" font-size="22"><text x="95" y="90">Alternating dielectric layers</text><text x="95" y="475">nA ≠ nB  ·  Periodic refractive-index modulation</text></g>
+</svg>

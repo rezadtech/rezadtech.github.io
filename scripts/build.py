@@ -99,9 +99,9 @@ def build_papers(source, output):
     if folder.exists():
         for path in sorted(folder.glob("*.md")):
             raw = path.read_text(encoding="utf-8-sig")
-            if not raw.startswith("---\\n"):
+            if not raw.startswith("---\n"):
                 raise ValueError(f"{path}: paper files must start with YAML front matter")
-            parts = raw.split("---\\n", 2)
+            parts = raw.split("---\n", 2)
             if len(parts) != 3:
                 raise ValueError(f"{path}: unclosed YAML front matter")
             meta = yaml.safe_load(parts[1]) or {}
@@ -111,7 +111,7 @@ def build_papers(source, output):
                 continue
             title = str(meta.get("title") or path.stem.replace("-", " "))
             year = str(meta.get("year") or "")
-            if year and not re.fullmatch(r"\\d{4}", year):
+            if year and not re.fullmatch(r"\d{4}", year):
                 raise ValueError(f"{path}: year must be a four-digit year")
             authors = str(meta.get("authors") or "Reza Dayhool")
             journal = str(meta.get("journal") or "")
@@ -135,7 +135,7 @@ def build_papers(source, output):
             f'{("<br><em>" + escape(publication) + "</em>") if publication else ""}</p>'
             f'{("<p>" + escape(summary) + "</p>") if summary else ""}{doi_link}</article>'
         )
-    listing = "\\n".join(cards) if cards else '<p class="note">No papers added yet. Add a Markdown file to the papers/ folder.</p>'
+    listing = "\n".join(cards) if cards else '<p class="note">No papers added yet. Add a Markdown file to the papers/ folder.</p>'
     template = source / "blog.html"
     if template.exists():
         page = template.read_text(encoding="utf-8")
